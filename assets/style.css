@@ -1,0 +1,33 @@
+@font-face {
+    font-family:'Anton';
+    src: url(font/Anton-Regular.ttf);
+}
+
+.font-anton{
+    font-family: 'Anton';
+}
+
+.bg-vermelho{
+    background-color:#f5092d;
+}
+
+.font-vermelho{
+    color:#f5092d;
+}
+
+.bg-white{
+    background-color:#f3f0eb;
+}
+
+.font-white{
+    color:#f3f0eb;
+}
+
+.bg-black{
+    background-color: rgb(41, 38, 38);
+}
+
+.font-black{
+    color: rgb(41, 38, 38);
+}
+
