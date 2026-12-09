@@ -7,16 +7,12 @@
     font-family: 'Anton';
 }
 
-.bg-vermelho{
-    background-color:#f5092d;
-}
-
 .bg-vermelho2{
-    background-color:#fc526e;
+    background-color:#f91431;
 }
 
 .font-vermelho{
-    color:#f5092d;
+    color:#f91431;
 }
 
 .bg-white{
@@ -27,11 +23,28 @@
     color:#f3f0eb;
 }
 
+.bg-gray{
+    background-color: #3a3e42;
+}
+
 .bg-black{
-    background-color: rgb(41, 38, 38);
+    background-color: #0f1923;
 }
 
 .font-black{
-    color: rgb(41, 38, 38);
+    color: #0f1923;
 }
 
+.card{
+ border: none;
+}
+
+.card1{
+    border-radius: 12px;
+}
+
+
+
+footer{
+    padding: 78px;
+}
