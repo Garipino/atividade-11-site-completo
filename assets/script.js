@@ -1,4 +1,9 @@
 await fetch("https://valorant-api.com/v1/agents")
-    .then{
+    .then(
+        response => response.json())
+    .then(
+        info => {agents = info}
+    )
 
-    }catch
+
+

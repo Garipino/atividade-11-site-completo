@@ -25,10 +25,10 @@
                     <div id="nav" class="col-10">
                         <nav class="d-flex justify-content-center mt-8">
                             <ul class="d-flex flex-row gap-6 list-unstyled">
-                                <li class="font-black"><button class="btn-outline theme-danger font-anton fs-md">Home</button></li>
-                                <li class="font-black"><button class="btn-outline theme-danger font-anton fs-md">Agents</button></li>
-                                <li class="font-black"><button class="btn-outline theme-danger font-anton fs-md">Weapons</button></li>
-                                <li class="font-black"><button class="btn-outline theme-danger font-anton fs-md">Maps</button></li>
+                                <li class="font-black"><a href="index.html" class="btn-outline theme-danger font-anton fs-md">Home</a></li>
+                                <li class="font-black"><a href="indexAgents.html" class="btn-outline theme-danger font-anton fs-md">Agents</a></li>
+                                <li class="font-black"><a href="indexWeapons.html" class="btn-outline theme-danger font-anton fs-md">Weapons</a></li>
+                                <li class="font-black"><a href="indexMaps.html" class="btn-outline theme-danger font-anton fs-md">Maps</a></li>
                                 
                             </ul>
                         </nav>
@@ -40,19 +40,22 @@
         <main>
             
             <div class="d-flex flex-row p-12 m-12 justify-content-center">
-                <button onclick="botao" class="card theme-inverse col-4 w-30 m-6 card1">
+                <!--Card Agentes-->
+                <button id="agente" onclick="botao" class="card theme-inverse col-4 w-30 m-6 card1">
                     <img src="assets/img/neon.jpeg" class="card1 w-30" alt="Agent Neon">
                     <div class="card-img-overlay">
                         <h4 class="fs-xl card-title font-anton font-vermelho ">AGENTS</h4>
                     </div>
                 </button>
-                 <button onclick="botao2" class="card theme-inverse col-4 w-30 m-6 card1">
+                <!--Card Armas-->
+                 <button id="armas" onclick="botao2" class="card theme-inverse col-4 w-30 m-6 card1">
                     <img src="assets/img/Catálogo de Armas Valorant Elegantes.png" class="card1 w-30" alt="Weapons Valorant">
                     <div class="card-img-overlay">
                         <h4 class="fs-xl card-title font-anton font-vermelho ">WEAPONS</h4>
                     </div>
                 </button>
-                 <button onclick="botao3" class="card theme-inverse col-4 w-30 m-6 card1">
+                <!--Card Mapas-->
+                <button id="mapas" onclick="botao3" class="card theme-inverse col-4 w-30 m-6 card1">
                     <img src="assets/img/MAPA.jpeg" class="card1 w-30" alt="Map Corrode">
                     <div class="card-img-overlay">
                         <h4 class="fs-xl font-anton font-vermelho">MAPS</h4>

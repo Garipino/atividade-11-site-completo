@@ -11,8 +11,13 @@
     background-color:#f91431;
 }
 
-.font-vermelho{
+.font-vermelho2{
     color:#f91431;
+}
+
+.font-vermelho{
+    color:#3a3e42;
+    
 }
 
 .bg-white{
@@ -25,6 +30,14 @@
 
 .bg-gray{
     background-color: #3a3e42;
+}
+
+.font-gray{
+    color: #3a3e42;
+}
+
+.bg-gray-light{
+    background-color: #575c61;
 }
 
 .bg-black{
@@ -48,8 +61,10 @@
 }
 .card:hover{
     transform: scale(1.05);
+    box-shadow: 0 0 14px #f91431;
+
     h4{
-        color: #3a3e42;
+        color: #f91431;
         
     }
 }
