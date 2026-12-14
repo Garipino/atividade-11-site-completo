@@ -16,21 +16,21 @@ async function mostrarAgents() {
 
                         
                         itemCatalog.innerHTML += `
-                        <div class="configAgent resultadobusca col-6 ">
-                            <div class="row">
-                                <div class="col-6">
-                                    <img src="${img}" alt="Icon of ${nome}" class="img-fluid">
-                                </div> 
-                                <div class="col-4">
-                                    <h3>Name: ${nome}</h3>
-                                    <p>Description: ${desc}</p>
-                                    <h3> ${carac}</h3>  
-                                    <div id="${nome}" class="row">
+                            <div class="configAgent resultadobusca col-8 card card-row" style="max-width: 540px;">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <img src="${img}" alt="Icon of ${nome}" class="img-fluid">
+                                    </div> 
+                                    <div class="col-4 seila card-body">
+                                        <h3 class="card-title">Name: ${nome}</h3>
+                                        <p class="card-text">${desc}</p>
+                                        <h3 class="card-text"> ${carac}</h3>  
+                                        <div id="${nome}" class="row">
 
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
                         `
                         const itemHabilidades = document.getElementById(`${nome}`);
 
@@ -43,7 +43,7 @@ async function mostrarAgents() {
                                     <div class="parte col-1">
                                         <h5 class="text-center">${skillname}</h5>
                                         <div class="">
-                                        <img src="${skillimg}"> 
+                                        <img src="${skillimg}" class="fotos"> 
                                     </div>
                                 `
                             }       
