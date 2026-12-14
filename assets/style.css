@@ -83,3 +83,18 @@ footer{
     color: #cacbcb;
 }
 
+.configAgent{
+    img{
+        width: 200px;
+    }
+    font-family: Anton;
+    color: white;    
+}
+.parte{
+    img{
+        height: 190px;
+        width: 190px;
+    }
+    width: 150px !important;
+
+}
