@@ -108,7 +108,8 @@ footer{
     width: 260px;
     height: 100px;
 }
-#footer-agent{
-    margin: 0;
+.imageMapa{
+    width: 600px;
+    height: auto;
     
 }

@@ -121,12 +121,24 @@ async function mostrarMaps() {
                             const bombsMap = data.tacticalDescription;
                             const imgMap = data.listViewIconTall;
 
-                            mapCatalog.innerHTML += `
-                            <div id="${nameMap}" class="bg-black card p-12 mt-12 col-6> 
-                                <div class="d-flex flex-column col-6">
-                                    <img src=${miniMap} alt="Icon of ${nameMap}" class="img-fluid">
-                                </div>
-                            `
+                                if (bombsMap != null){
+                                    
+                                    mapCatalog.innerHTML += `
+                                    <div id="${nameMap}" class="bg-black card p-6 mt-6 mb-6"> 
+                                        <div class="col-6">
+                                            <div class="row">
+                                                <p class="card-text text-start font-white font-anton"> ${bombsMap} </p>
+                                                <img src=${miniMap} alt="Icon of ${nameMap}" class="img-fluid col-8"> 
+                                            </div>
+                                            <div class="col-6 position-relative">
+                                                <h2 class="font-white font-anton"> ${nameMap}</h2>
+                                                <img src=${imgMap} alt="Image of ${nameMap}" class="imageMapa img-fluid"
+                                            </div>
+                                            
+                                        </div>
+                                    `
+                                }
+                            
                         })
                     }
                 }
