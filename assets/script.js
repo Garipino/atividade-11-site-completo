@@ -16,18 +16,18 @@ async function mostrarAgents() {
 
                         
                         itemCatalog.innerHTML += `
-                            <div class="configAgent resultadobusca col-8 card card-row" style="max-width: 540px;">
+                            <div class="configAgent resultadobusca d-flex col-4 card mt-12" style="max-width: 800px;">
                                 <div class="row">
-                                    <div class="col-6">
+                                    <div class="col-4">
                                         <img src="${img}" alt="Icon of ${nome}" class="img-fluid">
+                                        <div class="m-3 d-flex jusify-content-center">
+                                            <div id="${nome}" class="d-flex flex-row mt-10 p-5 gap-3 mb-5"></div>
+                                        </div>
                                     </div> 
                                     <div class="col-4 seila card-body">
-                                        <h3 class="card-title">Name: ${nome}</h3>
-                                        <p class="card-text">${desc}</p>
-                                        <h3 class="card-text"> ${carac}</h3>  
-                                        <div id="${nome}" class="row">
-
-                                        </div>
+                                        <h3 class="card-title">Name: <span class="font-vermelho3">${nome}</span></h3>
+                                        <h3 class="card-text font-gray-light"> ${carac}</h3>
+                                        <p class="card-text">${desc}</p>  
                                     </div>
                                 </div>
                             </div>
@@ -35,15 +35,19 @@ async function mostrarAgents() {
                         const itemHabilidades = document.getElementById(`${nome}`);
 
                         data.abilities.forEach(dadosHabilidade =>{
-                            console.log(dadosHabilidade);
                             const skillname = dadosHabilidade.displayName;
                             const skillimg = dadosHabilidade.displayIcon;
                             if(skillimg != null){
                                 itemHabilidades.innerHTML += `
-                                    <div class="parte col-1">
-                                        <h5 class="text-center">${skillname}</h5>
-                                        <div class="">
-                                        <img src="${skillimg}" class="fotos"> 
+                                    <div class="d-flex flex-row mt-10">
+                                        <div class="d-flex flex-column">
+                                            <div class="text-center">
+                                                <h5>${skillname}</h5>
+                                            </div>
+                                            <div class="p-3 m-3">
+                                                <img src="${skillimg}" style="max-width: 78px;">
+                                            </div> 
+                                        </div>
                                     </div>
                                 `
                             }       

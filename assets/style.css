@@ -15,6 +15,10 @@
     color:#f91431;
 }
 
+.font-vermelho3{
+    color:#c72238;
+}
+
 .font-vermelho{
     color:#3a3e42;
     
@@ -38,6 +42,10 @@
 
 .bg-gray-light{
     background-color: #575c61;
+}
+
+.font-gray-light{
+    color: #575c61;
 }
 
 .bg-black{
