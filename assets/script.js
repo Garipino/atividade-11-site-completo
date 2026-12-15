@@ -16,10 +16,10 @@ async function mostrarAgents() {
 
                         
                         itemCatalog.innerHTML += `
-                            <div class="configAgent resultadobusca d-flex col-4 card mt-12" style="max-width: 800px;">
+                            <div class="configAgent d-flex col-4 card bg-black mt-12" style="max-width: 800px;">
                                 <div class="row">
-                                    <div class="col-4">
-                                        <img src="${img}" alt="Icon of ${nome}" class="img-fluid">
+                                    <div id="" class="col-4">
+                                        <img src="${img}" alt="Icon of ${nome}" class="bg-gray-light img-fluid rounded-4">
                                         <div class="m-3 d-flex jusify-content-center">
                                             <div id="${nome}" class="d-flex flex-row mt-10 p-5 gap-3 mb-5"></div>
                                         </div>
@@ -39,10 +39,10 @@ async function mostrarAgents() {
                             const skillimg = dadosHabilidade.displayIcon;
                             if(skillimg != null){
                                 itemHabilidades.innerHTML += `
-                                    <div class="d-flex flex-row mt-10">
+                                    <div class="d-flex flex-row mt-12">
                                         <div class="d-flex flex-column">
                                             <div class="text-center">
-                                                <h5>${skillname}</h5>
+                                                <h5 class="fs-sm">${skillname}</h5>
                                             </div>
                                             <div class="p-3 m-3">
                                                 <img src="${skillimg}" style="max-width: 78px;">
@@ -61,3 +61,81 @@ async function mostrarAgents() {
 }
 
 document.addEventListener('DOMContentLoaded', mostrarAgents);
+
+async function mostrarWeapons() {
+    try {
+        await fetch("https://valorant-api.com/v1/weapons")
+            .then(
+                response => response.json())
+            .then(info => {
+                const weapons = info
+                if (weapons) {
+                    weapons.data.forEach(data => {
+                        const iconWeapon = data.displayIcon;
+                        const nameWeapon = data.displayName;
+                        const category = data.shopData.category;
+
+                        weaponsCatalog.innerHTML += `
+                            <div id="${nameWeapon}" class="bg-black card p-12 mt-12 col-3">
+                                <div class="d-flex flex-column">
+                                    <figure class="figure">
+                                        <img src=${iconWeapon} class="d-flex justify-content-start figure ${nameWeapon}"  style="max-width: 300px;">
+                                        <h2 class="font-vermelho2 fs-xls font-anton">${nameWeapon}</h2>
+                                    </figure>
+                                    <div class="">
+                                        <div class="d-flex flex-row">
+                                            <div class="text-center">
+                                            <h4 class="font-white text-end font-anton">${category}</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        `
+                    })
+                }
+            })
+    } catch (error) {
+     
+    }
+}
+
+
+document.addEventListener('DOMContentLoaded', mostrarWeapons);
+
+
+async function mostrarMaps() {
+    try {
+        await fetch("https://valorant-api.com/v1/maps")
+            .then(
+                response => response.json()
+            )
+            .then(
+                info => {
+                    const maps = info
+                    if (maps){
+                        maps.data.forEach(data =>{
+                            const nameMap = data.displayName;
+                            const miniMap = data.displayIcon;
+                            const bombsMap = data.tacticalDescription;
+                            const imgMap = data.listViewIconTall;
+
+                            mapCatalog.innerHTML += `
+                            <div id="${nameMap}" class="bg-black card p-12 mt-12 col-6> 
+                                <div class="d-flex flex-column col-6">
+                                    <img src=${miniMap} alt="Icon of ${nameMap}" class="img-fluid">
+                                </div>
+                            `
+                        })
+                    }
+                }
+            )
+        
+    } catch (error) {
+        
+    }
+    
+}
+
+document.addEventListener('DOMContentLoaded', mostrarMaps);
