@@ -18,7 +18,7 @@ async function mostrarAgents() {
                         
                         itemCatalog.insertAdjacentHTML('beforeend', `
                             <div id="${nome}" class="agent-search animate__animated animate__fadeIn configAgent d-flex col-4 card bg-black mt-12" style="max-width: 800px;">
-                                <div class="row">
+                                <div class="row w-100">
                                     <div id="" class="col-4">
                                         <img src="${img}" class="bg-gray-light img-fluid rounded-4" alt="Icon of ${nome}">
                                         <div class="m-3 d-flex jusify-content-center">
