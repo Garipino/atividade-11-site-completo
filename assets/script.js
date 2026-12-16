@@ -167,20 +167,22 @@ async function mostrarMaps() {
                                 if (bombsMap != null){
                                     
                                     mapCatalog.insertAdjacentHTML('beforeend', `
-                                   <div id="${nameMap}" class="card-mapa card-hide bg-black card p-6 m-12">
-                                        <div class="d-flex flex-row justify-content-between">
-                                            <div class="col-6">
-                                                <h4 class="font-anton font-gray-light">${bombsMap}</h4>
-                                                <img class="h-75 w-50" src="${miniMap}" alt="${nameMap} minimap icon">
-                                            </div>
-                                            <div class="col-6">
-                                                <h1 class="font-anton font-vermelho3 text-end">${nameMap}</h1>
-                                                <div class="d-flex ms-12">
-                                                    <img class="fade-left img-fluid rounded-4" src="${imgMap}" alt="${nameMap} icon">
+                                        <div id="${nameMap}" class="card-mapa card-hide bg-black card p-6 m-12">
+                                            <div class="d-flex flex-row justify-content-between">
+                                                <div class="col-5">
+                                                    <h2 class="font-anton font-vermelho3 text-start">${nameMap}</h2>
+                                                    <div class="d-flex me-12">
+                                                        <img class="fade-right img-fluid rounded-4" src="${imgMap}" alt="${nameMap} icon">
+                                                    </div>
+                                                </div>
+                                                <div class="col-5">
+                                                    <h4 class="font-anton font-gray-light">${bombsMap}</h4>
+                                                    <div class="img-fluid">
+                                                        <img class="h-75 w-50" src="${miniMap}" alt="${nameMap} minimap icon">
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
                                     `);
                                 }
                             

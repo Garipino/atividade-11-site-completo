@@ -118,9 +118,9 @@ footer{
     
 }
 
-.fade-left{
-    mask-image: linear-gradient(to right, transparent 0%, black 70%);
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 70%);
+.fade-right {
+    -webkit-mask-image: linear-gradient(to right, black 70%, transparent 100%);
+    mask-image: linear-gradient(to right, black 70%, transparent 100%);
 }
 
 .card-hide{
