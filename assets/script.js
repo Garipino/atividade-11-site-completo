@@ -1,3 +1,4 @@
+//AGENTES
 async function mostrarAgents() {
     try {
         await fetch("https://valorant-api.com/v1/agents?isPlayableCharacter=true")
@@ -15,13 +16,13 @@ async function mostrarAgents() {
                         const carac = data.role.displayName;
 
                         
-                        itemCatalog.innerHTML += `
-                            <div class="configAgent d-flex col-4 card bg-black mt-12" style="max-width: 800px;">
+                        itemCatalog.insertAdjacentHTML('beforeend', `
+                            <div id="${nome}" class="agent-search animate__animated animate__fadeIn configAgent d-flex col-4 card bg-black mt-12" style="max-width: 800px;">
                                 <div class="row">
                                     <div id="" class="col-4">
-                                        <img src="${img}" alt="Icon of ${nome}" class="bg-gray-light img-fluid rounded-4">
+                                        <img src="${img}" class="bg-gray-light img-fluid rounded-4" alt="Icon of ${nome}">
                                         <div class="m-3 d-flex jusify-content-center">
-                                            <div id="${nome}" class="d-flex flex-row mt-10 p-5 gap-3 mb-5"></div>
+                                            <div id="skills-${nome}" class="d-flex flex-row mt-10 p-5 gap-3 mb-5"></div>
                                         </div>
                                     </div> 
                                     <div class="col-4 seila card-body">
@@ -31,8 +32,8 @@ async function mostrarAgents() {
                                     </div>
                                 </div>
                             </div>
-                        `
-                        const itemHabilidades = document.getElementById(`${nome}`);
+                        `);
+                        const itemHabilidades = document.getElementById(`skills-${nome}`);
 
                         data.abilities.forEach(dadosHabilidade =>{
                             const skillname = dadosHabilidade.displayName;
@@ -45,7 +46,7 @@ async function mostrarAgents() {
                                                 <h5 class="fs-sm">${skillname}</h5>
                                             </div>
                                             <div class="p-3 m-3">
-                                                <img src="${skillimg}" style="max-width: 78px;">
+                                                <img src="${skillimg}" style="max-width: 78px;" alt="${skillname} icon">
                                             </div> 
                                         </div>
                                     </div>
@@ -54,14 +55,36 @@ async function mostrarAgents() {
                         });
                     });
                 }
-            })
+            });
     } catch (error) {
      
     }
 }
 
-document.addEventListener('DOMContentLoaded', mostrarAgents);
+function searchAgent() {
+    const inputBusca = document.getElementById('busca');
 
+    inputBusca.addEventListener('input', () => {
+        const termo = inputBusca.value.toLowerCase();
+        const agentBusca = document.querySelectorAll('.agent-search');
+
+        agentBusca.forEach(card => {
+            const idAgent = card.id.toLowerCase();
+            if (idAgent.includes(termo)) {
+                card.style.removeProperty('display');
+            } else {
+                card.style.setProperty('display', 'none', 'important');
+            }
+        });
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    mostrarAgents();
+    searchAgent();
+});
+
+//ARMAS
 async function mostrarWeapons() {
     try {
         await fetch("https://valorant-api.com/v1/weapons")
@@ -76,11 +99,11 @@ async function mostrarWeapons() {
                         const category = data.shopData.category;
 
                         weaponsCatalog.innerHTML += `
-                            <div id="${nameWeapon}" class="bg-black card p-12 mt-12 col-3">
+                            <div id="${nameWeapon}" class="animate__animated animate__fadeIn weapons-search bg-black card p-12 mt-12 col-3">
                                 <div class="d-flex flex-column">
                                     <figure class="figure">
-                                        <img src=${iconWeapon} class="d-flex justify-content-start figure ${nameWeapon}"  style="max-width: 300px;">
-                                        <h2 class="font-vermelho2 fs-xls font-anton">${nameWeapon}</h2>
+                                        <img src=${iconWeapon} class="d-flex justify-content-start figure ${nameWeapon} alt="${nameWeapon} icon"  style="max-width: 300px;">
+                                        <h2 class="font-vermelho3 fs-xls font-anton">${nameWeapon}</h2>
                                     </figure>
                                     <div class="">
                                         <div class="d-flex flex-row">
@@ -95,16 +118,36 @@ async function mostrarWeapons() {
                         `
                     })
                 }
-            })
+            });
     } catch (error) {
      
     }
 }
 
+function searchWeapons() {
+    const inputBusca = document.getElementById('busca');
 
-document.addEventListener('DOMContentLoaded', mostrarWeapons);
+    inputBusca.addEventListener('input', () => {
+        const termo = inputBusca.value.toLowerCase();
+        const weaponBusca = document.querySelectorAll('.weapons-search');
 
+        weaponBusca.forEach(card => {
+            const idWeapon = card.id.toLowerCase();
+            if (idWeapon.includes(termo)) {
+                card.style.removeProperty('display');
+            } else {
+                card.style.setProperty('display', 'none', 'important');
+            }
+        });
+    });
+}
 
+document.addEventListener('DOMContentLoaded', () => {
+    mostrarWeapons();
+    searchWeapons();
+});
+
+//MAPAS
 async function mostrarMaps() {
     try {
         await fetch("https://valorant-api.com/v1/maps")
@@ -123,31 +166,80 @@ async function mostrarMaps() {
 
                                 if (bombsMap != null){
                                     
-                                    mapCatalog.innerHTML += `
-                                    <div id="${nameMap}" class="bg-black card p-6 mt-6 mb-6"> 
-                                        <div class="col-6">
-                                            <div class="row">
-                                                <p class="card-text text-start font-white font-anton"> ${bombsMap} </p>
-                                                <img src=${miniMap} alt="Icon of ${nameMap}" class="img-fluid col-8"> 
+                                    mapCatalog.insertAdjacentHTML('beforeend', `
+                                   <div id="${nameMap}" class="card-mapa card-hide bg-black card p-6 m-12">
+                                        <div class="d-flex flex-row justify-content-between">
+                                            <div class="col-6">
+                                                <h4 class="font-anton font-gray-light">${bombsMap}</h4>
+                                                <img class="h-75 w-50" src="${miniMap}" alt="${nameMap} minimap icon">
                                             </div>
-                                            <div class="col-6 position-relative">
-                                                <h2 class="font-white font-anton"> ${nameMap}</h2>
-                                                <img src=${imgMap} alt="Image of ${nameMap}" class="imageMapa img-fluid"
+                                            <div class="col-6">
+                                                <h1 class="font-anton font-vermelho3">${nameMap}</h1>
+                                                <div class="d-flex ms-12">
+                                                    <img class="fade-left img-fluid rounded-4" src="${imgMap}" alt="${nameMap} icon">
+                                                </div>
                                             </div>
-                                            
                                         </div>
-                                    `
+                                    </div>
+                                    `);
                                 }
                             
                         })
+                        
                     }
                 }
-            )
+            );
+
+        activateAnimationScroll();
+        searchMap();
         
     } catch (error) {
         
     }
     
 }
+
+//ANIMACAO 
+function activateAnimationScroll(){
+    const observer = new IntersectionObserver((entries) => 
+        {entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const card = entry.target;
+
+                card.classList.remove('card-hide');
+                card.classList.add('animate__animated', 'animate__bounceInLeft');
+                
+                observer.unobserve(card);
+                
+            }
+        });
+    },{
+        threshold: 0.15
+    });
+
+    const cards = document.querySelectorAll('.card-mapa');
+    cards.forEach(card => observer.observe(card));
+
+}
+
+function searchMap() {
+    const inputBusca = document.getElementById('busca');
+    const cards = document.querySelectorAll('.card-mapa');
+
+    inputBusca.addEventListener('input', () => {
+        const termo = inputBusca.value.toLowerCase().trim();
+
+        cards.forEach(card => {
+            const idMapa = card.id.toLowerCase();
+
+            if (idMapa.includes(termo)) {
+                card.classList.remove('d-none', 'card-hide');
+            } else {
+                card.classList.add('d-none');
+            }
+        });
+    });
+}
+
 
 document.addEventListener('DOMContentLoaded', mostrarMaps);
