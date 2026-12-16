@@ -17,19 +17,19 @@ async function mostrarAgents() {
 
                         
                         itemCatalog.insertAdjacentHTML('beforeend', `
-                            <div id="${nome}" class="agent-search animate__animated animate__fadeIn configAgent d-flex col-4 card bg-black mt-12" style="max-width: 800px;">
-                                <div class="row w-100">
+                            <div id="${nome}" class="agentResponsive agent-search animate__animated animate__fadeIn configAgent d-flex col-md-4  card bg-black mt-12" style="max-width: 800px;">
+                                <div id="divmainAgents" class="row w-100">
                                     <div id="" class="col-4">
                                         <img src="${img}" class="bg-gray-light img-fluid rounded-4" alt="Icon of ${nome}">
-                                        <div class="m-3 d-flex jusify-content-center">
-                                            <div id="skills-${nome}" class="d-flex flex-row mt-10 p-5 gap-3 mb-5"></div>
-                                        </div>
-                                    </div> 
+                                    </div>
                                     <div class="col-4 seila card-body">
                                         <h3 class="card-title">Name: <span class="font-vermelho3">${nome}</span></h3>
                                         <h3 class="card-text font-gray-light"> ${carac}</h3>
                                         <p class="card-text">${desc}</p>  
                                     </div>
+                                     <div id="imgSkill" class="m-3 d-flex jusify-content-center">
+                                        <div id="skills-${nome}" class="gapResponsive d-flex flex-row mt-10 p-5 gap-3 mb-5"></div>
+                                    </div> 
                                 </div>
                             </div>
                         `);
@@ -45,7 +45,7 @@ async function mostrarAgents() {
                                             <div class="text-center">
                                                 <h5 class="fs-sm">${skillname}</h5>
                                             </div>
-                                            <div class="p-3 m-3">
+                                            <div "class="p-3 m-3">
                                                 <img src="${skillimg}" style="max-width: 78px;" alt="${skillname} icon">
                                             </div> 
                                         </div>
@@ -99,8 +99,8 @@ async function mostrarWeapons() {
                         const category = data.shopData.category;
 
                         weaponsCatalog.innerHTML += `
-                            <div id="${nameWeapon}" class="animate__animated animate__fadeIn weapons-search bg-black card p-12 mt-12 col-3">
-                                <div class="d-flex flex-column">
+                            <div id="${nameWeapon}" class="animate__animated animate__fadeIn weapons-search bg-black card p-12 mt-12 col-md-3">
+                                <div id="weaponsResponsive" class="d-flex flex-column">
                                     <figure class="figure">
                                         <img src=${iconWeapon} class="d-flex justify-content-start figure ${nameWeapon} alt="${nameWeapon} icon"  style="max-width: 300px;">
                                         <h2 class="font-vermelho3 fs-xls font-anton">${nameWeapon}</h2>
