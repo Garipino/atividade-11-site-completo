@@ -109,7 +109,7 @@ footer{
 }
 
 .Shorty,.Ghost{
-    width: 222px;
+    width: 260px;
     height: 100px;
 }
 .imageMapa{
@@ -127,189 +127,266 @@ footer{
     opacity: 0;
 }
 
+.mapResponsive{
+    justify-content: space-between;
+}
+
 @media screen and (max-width: 768px){
     header{
-        #div-principal-header{
+        #divHeaderMain{
             display: flex;
             flex-direction: column;
         }
         #icon{
+            display: flex;
             justify-content: center;
         }
         #nav{
-            justify-content: center;
-            margin-left: 22%;
+            max-width: 0px;
+            margin-left: 50%;
         }
+      
     }
 
-    #main-indexHome{
-        #div-main{
+    main{
+        display: flex;
+        flex-direction: column;
+    }
+
+    main > div:nth-child(2) {
+        order: 1;
+    }
+
+    main > div:nth-child(1) {
+        order: 2;
+    }
+
+    main > div:nth-child(3) {
+        order: 3;
+    }
+
+    main > div:nth-child(4) {
+        order: 4;
+    }
+
+    main{
+        /*Home*/
+        #mainAgents{
             display: flex;
             flex-direction: column;
             align-items: center;
+            padding: 0;
         }
-        #agent-mainHome{
-            width: 130%;
+        [id="imgMainAgents"]{
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            padding: 0;
+        }
+        [id="cardMain"]{
+            width: 100%;
+            max-width: 350px;
+            padding: 0;
+            margin: 10px 0;
+            height: auto;
+            
+        }
+
+        
+        /*Agents*/
+        #agentsCatalog {
+            margin: 0;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .agent-search {
+            width: 100%;
+            max-width: 100%;
+            flex: none;
+            margin: 0;
+            padding: 16px;
             overflow: hidden;
         }
-        #img-mainHome{
-            width: 100vw;
-            height: 100vw;
-            object-fit: cover;
+
+        .agent-search > .row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin: 0;
+            gap: 10px;
         }
-    }
 
-    /*ARMAS*/
-    .mobile{
-        padding-left: 0;
-        padding-right: 0;
+        .agent-search > .row > .col-4,
+        .agent-search .card-body {
+            display: contents;
+        }
 
-    }
+        .agent-search > .row > .col-4 > img {
+            order: 1;
+            width: 100%;
+            max-width: 240px;
+            height: auto;
+            margin: 0 auto 10px auto;
+        }
+
+        .agent-search .card-body h3:nth-of-type(1) {
+            order: 2;
+            margin: 0;
+        }
+
+        .agent-search .card-body h3:nth-of-type(2) {
+            order: 3;
+            margin: 0 0 10px 0;
+        }
+
+        .agent-search > .row > .col-4 > div {
+            order: 4;
+            margin: 10px 0;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .agent-search .card-body p {
+            order: 5;
+            margin-top: 10px;
+        }
+
+        [id^="skills-"] {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            width: 100%;
+            padding: 0;
+            margin: 0;
+        }
+
+        [id^="skills-"] > div {
+            margin: 0;
+            justify-content: center;
+        }
+
+        [id^="skills-"] > div:last-child:nth-child(odd) {
+            grid-column: 1 / -1;
+            justify-self: center;
+        }
+
+        [id^="skills-"] > div > div {
+            align-items: center;
+        }
+
+        [id^="skills-"] h5 {
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        [id^="skills-"] .p-3.m-3 {
+            padding: 0;
+            margin: 0;
+        }
+
+        [id^="skills-"] img {
+            max-width: 48px;
+            width: 48px;
+            height: auto;
+        }
+
+
+        /*Weapons*/
+        #weaponsCatalog {
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .weaponResponsive {
+            max-width: 100%;
+            width: 100%;
+            flex: none;
+            padding: 20px;
+            margin: 0;
+        }   
+
+        [id="weaponResponsiveDirection"] {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        [id="weaponResponsiveDirection"] figure {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 8px;
+        }
+
+        [id="weaponResponsiveDirection"] img {
+            max-width: 240px;
+            width: 85%;
+            height: auto;
+            object-fit: contain;
+            margin: 0 auto 12px auto;
+        }
+
     
-    #weaponsCatalog{
-        display: flex;
-        flex-direction: column;
-        align-items: center;
+        [id="weaponResponsiveDirection"] h4 {
+            text-align: center;
+            margin: 0;
+        }
+
+
+        /*Maps*/
+        .card-mapa {
+            margin: 15px;
+            padding: 20px;
+        }
+
+        .mapResponsive {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        [id="mapsResponsiveIntern"] {
+            width: 100%;
+            max-width: 100%;
+            flex: none;
+        }
+
+        [id="mapsResponsiveIntern"] > div {
+            margin-right: 0;
+            justify-content: center;
+        }
+
+        [id="textMaps"] {
+            text-align: center;
+            width: 100%;
+        }
+
+        [id="mapsResponsive"].fade-right {
+            width: 100%;
+            height: auto;
+           -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+            mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+        }
+
+        [id="mapsResponsive"].w-50 {
+            width: 75%;
+            max-width: 240px;
+            height: auto;
+            display: block;
+            margin: 10px auto 0 auto;
+        }
+
     }
-
-    #weaponsResponsive{
-        justify-content: center;
-        margin-left: 10%;
-    }
-
-    .weaponImgResponsive{
-        align-self: center;
-    }
-    .weapons-search{
-        width: 95%;
-    }
-
-
-    /*MAPAS*/
-
-    .orgMapa{
-        display: flex;
-        flex-direction: column;
-        flex-wrap: wrap;
-        align-content: center;
-    }
-
-    #maps{
-        display: flex;
-        justify-content: center;
-        margin-left: 7%;
-    }
-    #minimap{
-        display: flex;
-        justify-content: center;
-        margin-left: 6%;  
-    }
-
-    .fade-right {
-    -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
-    mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
-    }
-
-    #nomes{
-        text-align: center;
-    }
-
-
-}
-img {
-    max-width: 100%;
-    height: auto;
-}
-
-
-#agentsCatalog {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-    gap: 1.5rem;
-    width: 100%;
-    max-width: 1320px;
-    margin-inline: auto;
-}
-
-
-.agent-card {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    height: 100%;
-    padding: clamp(1rem, 4vw, 1.25rem);  
-    min-width: 0;          
-    overflow: hidden;
-    border-radius: 1rem;
-    font-family: Anton;
-}
-
-.agent-card[hidden] {
-    display: none !important; 
-}
-
-
-.agent-header {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-}
-
-.agent-img {
-    width: 96px;
-    height: 96px;
-    flex-shrink: 0;
-    object-fit: contain;
-}
-
-.agent-info {
-    min-width: 0;
-}
-
-.agent-name {
-    margin: 0;
-    font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem);  
-    overflow-wrap: anywhere;
-}
-
-.agent-role {
-    margin: 0.25rem 0 0;
-    font-size: 1rem;
-}
-
-.agent-desc {
-    margin: 0;
-    font-size: 0.95rem;
-    line-height: 1.5;
-}
-
-.agent-skills {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.5rem;
-    margin-top: auto;      
-    padding-top: 1rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.skill {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.4rem;
-    min-width: 0;
-    text-align: center;
-}
-
-.skill img {
-    width: 100%;
-    max-width: 48px;
-    aspect-ratio: 1;
-    object-fit: contain;
-}
-
-.skill span {
-    font-size: clamp(0.65rem, 2.5vw, 0.75rem);
-    line-height: 1.2;
-    overflow-wrap: anywhere;
-}
+}       

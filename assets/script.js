@@ -1,68 +1,80 @@
 //AGENTES
-const API_AGENTS = "https://valorant-api.com/v1/agents?isPlayableCharacter=true";
-
-// Busca os agentes na API e coloca todos os cards na página de uma vez
 async function mostrarAgents() {
-    const catalogo = document.getElementById('agentsCatalog');
-
     try {
-        const resposta = await fetch(API_AGENTS);
-        if (!resposta.ok) throw new Error(`Erro HTTP ${resposta.status}`);
+        await fetch("https://valorant-api.com/v1/agents?isPlayableCharacter=true")
+            .then(
+                response => response.json())
+            .then(info => {
+                const agents = info
 
-        const { data: agents } = await resposta.json();
+                if (agents) {
+                    const itemCatalog = document.getElementById('agentsCatalog');
+                    agents.data.forEach(data => {
+                        const nome = data.displayName;
+                        const desc = data.description;
+                        const img = data.displayIcon;
+                        const carac = data.role.displayName;
 
-        const cardsHTML = agents.map(criarCardAgent).join('');
-        catalogo.insertAdjacentHTML('beforeend', cardsHTML);
+                        
+                        itemCatalog.insertAdjacentHTML('beforeend', `
+                            <div id="${nome}" class="agent-search animate__animated animate__fadeIn configAgent d-flex col-4 card bg-black mt-12" style="max-width: 800px;">
+                                <div class="row w-100">
+                                    <div id="" class="col-4">
+                                        <img src="${img}" class="bg-gray-light img-fluid rounded-4" alt="Icon of ${nome}">
+                                        <div class="m-3 d-flex jusify-content-center">
+                                            <div id="skills-${nome}" class="d-flex flex-row mt-10 p-5 gap-3 mb-5"></div>
+                                        </div>
+                                    </div> 
+                                    <div class="col-4 seila card-body">
+                                        <h3 class="card-title">Name: <span class="font-vermelho3">${nome}</span></h3>
+                                        <h3 class="card-text font-gray-light"> ${carac}</h3>
+                                        <p class="card-text">${desc}</p>  
+                                    </div>
+                                </div>
+                            </div>
+                        `);
+                        const itemHabilidades = document.getElementById(`skills-${nome}`);
+
+                        data.abilities.forEach(dadosHabilidade =>{
+                            const skillname = dadosHabilidade.displayName;
+                            const skillimg = dadosHabilidade.displayIcon;
+                            if(skillimg != null){
+                                itemHabilidades.innerHTML += `
+                                    <div class="d-flex flex-row mt-12">
+                                        <div class="d-flex flex-column">
+                                            <div class="text-center">
+                                                <h5 class="fs-sm">${skillname}</h5>
+                                            </div>
+                                            <div class="p-3 m-3">
+                                                <img src="${skillimg}" style="max-width: 78px;" alt="${skillname} icon">
+                                            </div> 
+                                        </div>
+                                    </div>
+                                `
+                            }       
+                        });
+                    });
+                }
+            });
     } catch (error) {
-        // Nunca deixe o catch vazio: sem isso você não descobre por que a página ficou em branco
-        console.error('Erro ao carregar os agentes:', error);
-        catalogo.innerHTML = '<p class="font-white">Could not load the agents. Please try again later.</p>';
+     
     }
 }
 
-// Monta o HTML de UM card. Sem ids repetidos: tudo é feito com classes.
-function criarCardAgent(agent) {
-    const nome = agent.displayName;
-    const funcao = agent.role ? agent.role.displayName : '';
-
-    const skillsHTML = agent.abilities
-        .filter(skill => skill.displayIcon) // ignora habilidades sem ícone (passivas)
-        .map(skill => `
-            <div class="skill">
-                <img src="${skill.displayIcon}" alt="${skill.displayName} icon" loading="lazy">
-                <span>${skill.displayName}</span>
-            </div>
-        `)
-        .join('');
-
-    return `
-        <article class="agent-card agent-search card bg-black animate__animated animate__fadeIn" data-nome="${nome.toLowerCase()}">
-            <div class="agent-header">
-                <img src="${agent.displayIcon}" class="agent-img bg-gray-light rounded-4" alt="Icon of ${nome}" loading="lazy">
-                <div class="agent-info">
-                    <h3 class="agent-name card-title">Name: <span class="font-vermelho3">${nome}</span></h3>
-                    <p class="agent-role font-gray-light">${funcao}</p>
-                </div>
-            </div>
-
-            <p class="agent-desc card-text">${agent.description}</p>
-
-            <div class="agent-skills">
-                ${skillsHTML}
-            </div>
-        </article>
-    `;
-}
-
-// Pesquisa: esconde os cards cujo nome não contém o termo digitado
 function searchAgent() {
     const inputBusca = document.getElementById('busca');
 
     inputBusca.addEventListener('input', () => {
-        const termo = inputBusca.value.trim().toLowerCase();
+        const termo = inputBusca.value.toLowerCase();
+        const agentBusca = document.querySelectorAll('.agent-search');
 
-        document.querySelectorAll('.agent-search').forEach(card => {
-            card.hidden = !card.dataset.nome.includes(termo);
+        agentBusca.forEach(card => {
+            const idAgent = card.id.toLowerCase();
+            if (idAgent.includes(termo)) {
+                card.style.removeProperty('display');
+            } else {
+                card.style.setProperty('display', 'none', 'important');
+            }
         });
     });
 }
@@ -87,8 +99,8 @@ async function mostrarWeapons() {
                         const category = data.shopData.category;
 
                         weaponsCatalog.innerHTML += `
-                            <div id="${nameWeapon}" class="animate__animated animate__fadeIn weapons-search bg-black card p-12 mt-12 col-3">
-                                <div id="weaponsResponsive" class="d-flex flex-column">
+                            <div id="${nameWeapon}" class="animate__animated animate__fadeIn weaponResponsive weapons-search bg-black card p-12 mt-12 col-3">
+                                <div id="weaponResponsiveDirection" class="d-flex flex-column">
                                     <figure class="figure">
                                         <img src=${iconWeapon} class="d-flex justify-content-start figure ${nameWeapon} alt="${nameWeapon} icon"  style="max-width: 300px;">
                                         <h2 class="font-vermelho3 fs-xls font-anton">${nameWeapon}</h2>
@@ -156,17 +168,17 @@ async function mostrarMaps() {
                                     
                                     mapCatalog.insertAdjacentHTML('beforeend', `
                                         <div id="${nameMap}" class="card-mapa card-hide bg-black card p-6 m-12">
-                                            <div class="orgMapa d-flex flex-row justify-content-between">
-                                                <div class="col-5">
-                                                    <h2 class="font-anton font-vermelho3 text-start">${nameMap}</h2>
+                                            <div class="mapResponsive d-flex flex-row">
+                                                <div id="mapsResponsiveIntern" class="col-5">
+                                                    <h2 id="textMaps" class="font-anton font-vermelho3 text-start">${nameMap}</h2>
                                                     <div class="d-flex me-12">
-                                                        <img class="img-mapa fade-right img-fluid rounded-4" src="${imgMap}" alt="${nameMap} icon">
+                                                        <img id="mapsResponsive" class="fade-right img-fluid rounded-4" src="${imgMap}" alt="${nameMap} icon">
                                                     </div>
                                                 </div>
-                                                <div class="col-5">
-                                                    <h4 class="font-anton font-gray-light">${bombsMap}</h4>
+                                                <div id="mapsResponsiveIntern" class="col-5">
+                                                    <h4 id="textMaps" class="font-anton font-gray-light">${bombsMap}</h4>
                                                     <div class="img-fluid">
-                                                        <img class="h-75 w-50" src="${miniMap}" alt="${nameMap} minimap icon">
+                                                        <img id="mapsResponsive" class="h-75 w-50" src="${miniMap}" alt="${nameMap} minimap icon">
                                                     </div>
                                                 </div>
                                             </div>
