@@ -22,13 +22,13 @@ async function mostrarAgents() {
                                     <div id="" class="col-4">
                                         <img src="${img}" class="bg-gray-light img-fluid rounded-4" alt="Icon of ${nome}">
                                         <div class="m-3 d-flex jusify-content-center">
-                                            <div id="skills-${nome}" class="d-flex flex-row mt-10 p-5 gap-3 mb-5"></div>
+                                            <div id="skills-${nome}" class="d-flex flex-row mt-10 p-5 gap-3 mb-5 font-white font-anton"></div>
                                         </div>
                                     </div> 
                                     <div class="col-4 seila card-body">
-                                        <h3 class="card-title">Name: <span class="font-vermelho3">${nome}</span></h3>
+                                        <h3 class="card-title font-white font-anton">Name: <span class="font-vermelho3">${nome}</span></h3>
                                         <h3 class="card-text font-gray-light"> ${carac}</h3>
-                                        <p class="card-text">${desc}</p>  
+                                        <p class="card-text font-white">${desc}</p>  
                                     </div>
                                 </div>
                             </div>
